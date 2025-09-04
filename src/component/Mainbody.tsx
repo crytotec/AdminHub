@@ -36,7 +36,8 @@ function Mainbody({ adds }: Mainbodyprops) {
               className="absolute top-0 left-0 h-full w-64 bg-[#3f3d3d] shadow-lg"
               onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside sidebar
             >
-              <Sidebar adds={adds} />
+              <Sidebar adds={adds} closeSidebar={() => setOpen(false)} />
+
             </div>
           </div>
         )}
