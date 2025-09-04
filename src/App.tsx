@@ -7,10 +7,9 @@ import Payment from './component/Payment'
 import Statistic from "./component/Statistic";
 import Transaction from "./component/Transaction";
 import Customer from "./component/Customer";
-import type { ProductSet } from "./Data/Product";
+import type { ProductSet } from "./Data/Product"
+import type { TransactionItem } from "./Data/Transaction";   // ✅ use TransactionItem
 import { useEffect, useState } from "react";
-
-
 
 function App(){
   const [adds, setAdds]=useState<ProductSet[]>(()=>{
@@ -22,9 +21,9 @@ function App(){
     localStorage.setItem('adds', JSON.stringify(adds))
   },[adds])
 
-  const [transaction,setTransaction]=useState<any>(() => {
-   const saved=localStorage.getItem('transaction');
-   return saved ?JSON.parse(saved):[]
+  const [transaction,setTransaction]=useState<TransactionItem[]>(() => {   // ✅ use TransactionItem
+    const saved=localStorage.getItem('transaction');
+    return saved ?JSON.parse(saved):[]
   })
 
   useEffect(()=>{
@@ -33,18 +32,19 @@ function App(){
   
   return(
     <BrowserRouter>
-     <Routes>
-      <Route  element={<Mainbody adds={adds}/>}>
-      <Route path="/" element={<Dashboard/>}/>
-      <Route path="/product" element={<Product adds={adds} setAdds={setAdds}/>}/>
-       <Route path='/Cart' element={<Cart adds={adds} setAdds={setAdds}/>}/>
-       <Route path='/Payment' element={<Payment adds={adds} setAdds={setAdds} setTransaction={setTransaction}/>}/>
-       <Route path='/Statistic' element={<Statistic/>}/>
-       <Route path='/Transaction' element={<Transaction transactions={transaction}/>}/>
-       <Route path='/Customer' element={<Customer/>}/>
-      </Route>
-     </Routes>
+      <Routes>
+        <Route element={<Mainbody adds={adds}/>}>
+          <Route path="/" element={<Dashboard/>}/>
+          <Route path="/product" element={<Product adds={adds} setAdds={setAdds}/>}/>
+          <Route path="/Cart" element={<Cart adds={adds} setAdds={setAdds}/>}/>
+          <Route path="/Payment" element={<Payment adds={adds} setAdds={setAdds} setTransaction={setTransaction}/>}/>
+          <Route path="/Statistic" element={<Statistic/>}/>
+          <Route path="/Transaction" element={<Transaction transactions={transaction}/>}/>
+          <Route path="/Customer" element={<Customer/>}/>
+        </Route>
+      </Routes>
     </BrowserRouter>
   )
 }
+
 export default App;
