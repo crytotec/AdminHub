@@ -2,7 +2,6 @@ import profile from '../assets/Icons/profile.jpeg'
 import dashboard from '../assets/Icons/Dashboard.jpeg'
 import statistics from '../assets/Icons/stastics.jpeg'
 import transfer from '../assets/Icons/transfer.jpeg'
-import payment from '../assets/Icons/payment.jpeg'
 import product from '../assets/Icons/product.jpeg'
 import customer from '../assets/Icons/customer.jpeg'
 import { Link } from 'react-router-dom'
@@ -11,13 +10,13 @@ import { FaCarAlt } from 'react-icons/fa'
 
 export interface SidebarProps {
   adds: ProductSet[];
-  closeSidebar?: () => void;  // 👈 optional because on desktop we may not need it
+  closeSidebar?: () => void;  
 }
 
 function Sidebar({ adds, closeSidebar }: SidebarProps) {
   return (
     <div className="fixed left-0 top-0 h-screen w-[250px] overflow-y-auto">
-      <div className="flex w-[90%] p-6 rounded-lg flex-col justify-center md:h-full bg-[#3f3d3d] items-center gap-4">
+      <div className="flex w-[90%] p-6 flex-col justify-center md:h-full bg-[#3f3d3d] items-center gap-4">
         <img src={profile} className="rounded-full w-[100px] h-[100px]" />
         <p>Welcome Back</p>
         <p className="whitespace-nowrap">Oladimeji Seyi Damola</p>
@@ -34,13 +33,6 @@ function Sidebar({ adds, closeSidebar }: SidebarProps) {
             <div className="flex gap-2 justify-start items-center rounded hover:bg-[#b9b7b7] p-2 w-full hover:text-white text-white duration-300">
               <img src={statistics} className="w-4 h-4 rounded" />
               <button>Statistics</button>
-            </div>
-          </Link>
-
-          <Link to="/Payment" onClick={closeSidebar}>
-            <div className="flex gap-2 justify-start items-center rounded hover:bg-[#b9b7b7] p-2 w-full hover:text-white text-white duration-300">
-              <img src={payment} className="w-4 h-4 rounded" />
-              <button>Payment</button>
             </div>
           </Link>
 

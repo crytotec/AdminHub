@@ -23,6 +23,7 @@ const addSet = (add:ProductSet)=>{
 
  if (exist) {
     setAdds((prev)=> prev.map((item)=>item.id===add.id ?{...item, quantity:(item.quantity || 1 )+ 1}:item))
+    alert('item is added to your cart')
  }else{
     setAdds((prev)=>[...prev, {...add, quantity:1}])
  }

@@ -43,7 +43,7 @@ function Mainbody({ adds }: Mainbodyprops) {
         )}
 
         {/* Desktop Sidebar */}
-        <div className="hidden md:block md:w-64 bg-[#3f3d3d]">
+        <div className="hidden md:block md:w-64">
           <Sidebar adds={adds} />
         </div>
 
