@@ -9,6 +9,7 @@ import {
 } from "recharts";
 import type { dechart } from "../Data/Dchart";
 import { useState, useEffect } from "react";
+import type { ProductSet } from "../Data/Product";
 
 
 function Skillslope() {
@@ -17,10 +18,10 @@ function Skillslope() {
   useEffect(() => {
       const appset = async () => {
         const res = await fetch("https://fakestoreapi.com/products");
-        const data = await res.json();
+        const data:ProductSet[] = await res.json();
   
         const categoryCount: Record<string, number> = {};
-        data.forEach((item: any) => {
+        data.forEach((item) => {
           categoryCount[item.category] = (categoryCount[item.category] || 0) + 1;
         });
         const chartData = Object.keys(categoryCount).map((key) => ({

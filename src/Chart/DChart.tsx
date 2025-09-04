@@ -10,6 +10,7 @@ import {
 } from "recharts";
 
 import type { dechart } from "../Data/Dchart";
+import type { ProductSet } from "../Data/Product";
 
 function DChart() {
   const [dchart, setDchart] = useState<dechart[]>([]);
@@ -19,10 +20,10 @@ function DChart() {
   useEffect(() => {
     const appset = async () => {
       const res = await fetch("https://fakestoreapi.com/products");
-      const data = await res.json();
+      const data:ProductSet[] = await res.json();
 
       const categoryCount: Record<string, number> = {};
-      data.forEach((item: any) => {
+      data.forEach((item) => {
         categoryCount[item.category] = (categoryCount[item.category] || 0) + 1;
       });
 
